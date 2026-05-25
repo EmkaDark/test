@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:15 # ← добавить отступы (2 пробела)
+    environment:
+      POSTGRES_DB: date
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: klass.11
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: ./server
+      dockerfile: ./Dockerfile
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: klass.11
+      DB_NAME: date
+    ports:
+      - "3001:3001"
+    restart: on-failure
+
+  front:
+    build:
+      context: ./client
+      dockerfile: ./Dockerfile
+    ports:
+      - "3000:5173"
+
+volumes:
+  postgres_data:

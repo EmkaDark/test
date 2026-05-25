@@ -1,0 +1,21 @@
+@use "../../styles/vars.scss" as *;
+.table {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  td {
+    padding: 10px 20px;
+    text-align: center;
+    width: calc(100% / 4);
+  }
+  thead {
+    tr {
+      height: 80px;
+    }
+  }
+
+  tr {
+    border-bottom: 1px solid $shadow;
+  }
+}
